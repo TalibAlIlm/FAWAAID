@@ -1125,9 +1125,9 @@ button,.doc-card,.leg,a{touch-action:manipulation}
 .toast button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#86d3a2;color:#07130b;font:700 16.5px/1 'Alegreya Sans',Zeichen,Amiri,sans-serif;cursor:pointer}
 /* notes on one text of the roadmap */
 #book-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px auto 0;width:min(100% - 32px,1130px);padding:12px 12px 12px 20px;border:1px solid var(--g1);border-radius:16px;background:#12231a}
-#book-bar b{flex:1 1 200px;min-width:0;font:italic 500 22px/1.3 var(--disp);color:var(--st)}
+#book-bar .bk-new{flex:1 1 200px;min-width:0;min-height:48px;padding:2px 0;border:0;background:none;text-align:left;color:inherit;cursor:pointer}#book-bar small{display:block;margin-top:2px;font-size:16.5px;color:#86d3a2}#book-bar b{display:block;font:italic 500 22px/1.3 var(--disp);color:var(--st)}
 #book-bar a,#to-map{display:inline-flex;align-items:center;min-height:44px;color:#86d3a2;font-size:16.5px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(134,211,162,.4)}
-#book-bar button{width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--sm);font-size:19px;cursor:pointer}
+#book-bar .bk-x{width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--sm);font-size:19px;cursor:pointer}
 #to-map{margin-top:4px}
 /* phone: one bar above the keyboard instead of buttons on top of the next block */
 #pad{display:none}
@@ -1154,7 +1154,7 @@ body.is-mobile .page-body.empty::before{content:'Tap the page or + to start writ
 html[lang=de] .page-body.empty::before{content:'Klicke auf das Blatt, um einen Vers, eine Überlieferung oder einen Nutzen festzuhalten.'}
 html[lang=de] body.is-mobile .page-body.empty::before{content:'Tippe auf das Blatt oder auf +, um zu schreiben.'}
 body.is-mobile .kb,body.is-mobile .leg .lk,body.is-mobile .sidebar .cur,body.is-mobile #btn-add{display:none}
-body.is-mobile #book-bar{display:grid;grid-template-columns:1fr 44px;gap:0 6px;padding:12px 8px 8px 18px}body.is-mobile #book-bar b{align-self:center}body.is-mobile #book-bar button{grid-column:2;grid-row:1}body.is-mobile #book-bar a{grid-column:1/-1;justify-self:start}
+body.is-mobile #book-bar{display:grid;grid-template-columns:1fr 44px;gap:0 6px;padding:12px 8px 8px 18px}body.is-mobile #book-bar b{align-self:center}body.is-mobile #book-bar .bk-x{grid-column:2;grid-row:1}body.is-mobile #book-bar a{grid-column:1/-1;justify-self:start}
 .ob-wrap.off,.tag-wrap:not(.open),.rev-wrap:not(.open){visibility:hidden;transition:opacity .25s,visibility 0s .25s}
 .page .ft,.doc-foot .ft,.pmini span{color:#66736a}.pgt.on .pgt-sub{color:#86cf9f}.pgt .pgt-sub{color:#93a897}
 /* welcome window: the letters keep clear of the language switch, everything fits without scrolling */
@@ -1239,7 +1239,7 @@ body.is-mobile #book-bar{display:grid;grid-template-columns:1fr 44px;gap:0 6px;p
     <span>Notes are stored in this browser only — <strong>Export Backup</strong> regularly to avoid data loss.</span>
     <button class="ls-close" id="ls-close">✕</button>
   </div>
-  <div id="book-bar" style="display:none"><b></b><a href="#" target="talib"></a><button type="button" aria-label="✕">✕</button></div>
+  <div id="book-bar" style="display:none"><button type="button" class="bk-new"><b></b><small></small></button><a href="#" target="talib"></a><button type="button" class="bk-x" aria-label="✕">✕</button></div>
   <div class="lib-body" id="lib-body"></div>
 </div>
 
@@ -1443,7 +1443,7 @@ var LANG='en', MOBILE=false;
 try{ var _sl=localStorage.getItem('fawaaid-lang'); if(_sl==='en'||_sl==='de') LANG=_sl;
      else if((navigator.language||'en').slice(0,2)==='de') LANG='de'; }catch(_){}
 const T={
- en:{instApp:"Install as an app", undo:"Undo", blockGone:"Block deleted", toMap:"Open in the roadmap", noNotes:"No notes on this text yet", noNotesSub:"Write down what you learn from your Shaykh.", tools:"Tools",
+ en:{instApp:"Install as an app", undo:"Undo", blockGone:"Block deleted", toMap:"Open in the roadmap", bookNew:"Write a note on this text", noNotes:"No notes on this text yet", noNotesSub:"Write down what you learn from your Shaykh.", tools:"Tools",
   tagline:"Islamic Study Notes",
   obWrite:"Write & organise", obReview:"Review & remember", obBackup:"Back up your notes",
   obWriteP:'Four colour-coded blocks — <strong style="color:#D4A015;">Āyah</strong>, <strong style="color:#58b57c;">Ḥadīth</strong>, <strong style="color:#86a9ea;">Athar</strong>, Note — on printable A4 pages.',
@@ -1487,7 +1487,7 @@ const T={
   alertSave:"Saving failed in this browser (private mode can block storage).\n\nExport a backup so your work is not lost.",
   alertImport:"Invalid backup file. Use a file exported from this app.",
   lastReviewed:"Last reviewed:", rep:"Rep", ease:"Ease", untitledShort:"Untitled"},
- de:{instApp:"Als App installieren", undo:"Rückgängig", blockGone:"Block gelöscht", toMap:"Im Wegweiser öffnen", noNotes:"Noch keine Notizen zu diesem Text", noNotesSub:"Halte fest, was du von deinem Shaykh lernst.", tools:"Werkzeuge",
+ de:{instApp:"Als App installieren", undo:"Rückgängig", blockGone:"Block gelöscht", toMap:"Im Wegweiser öffnen", bookNew:"Notiz zu diesem Werk schreiben", noNotes:"Noch keine Notizen zu diesem Text", noNotesSub:"Halte fest, was du von deinem Shaykh lernst.", tools:"Werkzeuge",
   tagline:"Islamische Studiennotizen",
   obWrite:"Schreiben & ordnen", obReview:"Wiederholen & behalten", obBackup:"Sichere deine Notizen",
   obWriteP:'Vier farbcodierte Blöcke — <strong style="color:#D4A015;">Āya</strong>, <strong style="color:#58b57c;">Ḥadīth</strong>, <strong style="color:#86a9ea;">Athar</strong>, Notiz — auf druckbaren A4-Seiten.',
@@ -1837,7 +1837,9 @@ document.getElementById('ls-close').addEventListener('click',()=>{ document.getE
 ══════════════════════════════════ */
 const inLibrary=()=>!document.getElementById('lib').classList.contains('off');
 const inEditor=()=>!document.getElementById('edt').classList.contains('off');
-function toLibrary(){ document.body.classList.remove('typing'); document.getElementById('edt').classList.add('off'); document.getElementById('lib').classList.remove('off'); currentDocId=null; renderLibrary(); }
+function toLibrary(){ document.body.classList.remove('typing'); document.getElementById('edt').classList.add('off'); document.getElementById('lib').classList.remove('off'); currentDocId=null;
+  if(book&&!bookOnly&&DB.all().some(d=>d.link===book.id)) book=null;   // its note is in the list now, next to all the others
+  renderLibrary(); }
 function toEditor(id){ currentDocId=id; if(!loadDoc(id)) return; document.getElementById('lib').classList.add('off'); document.getElementById('edt').classList.remove('off'); }
 
 const calm=window.matchMedia('(prefers-reduced-motion:reduce)');
@@ -1930,7 +1932,7 @@ function renderLibrary(){
     if(sa==='ok'&&sb==='ok') return a.sr.nextReview-b.sr.nextReview;
     return b.updatedAt-a.updatedAt;
   };
-  const all=book?DB.all().filter(d=>d.link===book.id):DB.all(); _used=new Map(); bookBar(); document.body.classList.toggle('no-docs',!all.length);
+  const all=book&&bookOnly?DB.all().filter(d=>d.link===book.id):DB.all(); _used=new Map(); bookBar(); document.body.classList.toggle('no-docs',!all.length);
   const body=document.getElementById('lib-body'); body.innerHTML='';
 
   const searchBar=document.getElementById('lib-search');
@@ -1948,8 +1950,8 @@ function renderLibrary(){
         <line x1="68" y1="34" x2="96" y2="34" stroke="#243628" stroke-width="1" opacity=".5"/>
         <line x1="68" y1="42" x2="92" y2="42" stroke="#243628" stroke-width="1" opacity=".3"/>
       </svg>
-      <div class="empty-ttl">${tr(book?'noNotes':'noDocsTtl')}</div>
-      <div class="empty-sub">${tr(book?'noNotesSub':'noDocsSub')}</div>
+      <div class="empty-ttl">${tr(book&&bookOnly?'noNotes':'noDocsTtl')}</div>
+      <div class="empty-sub">${tr(book&&bookOnly?'noNotesSub':'noDocsSub')}</div>
       <button class="btn-new" style="margin:0 auto;" onclick="newDoc()">${tr('newDoc')}</button>
     </div>`;
     return;
@@ -2100,7 +2102,8 @@ impInp.addEventListener('change',async e=>{
    NEW DOCUMENT
 ══════════════════════════════════ */
 /* a new document exists only in memory until something is written, so no empty ones pile up */
-function newDoc(){ draft=DB.newDoc(); if(book){ draft.title=book.title; draft.author=book.author; draft.link=book.id; if(book.tag) draft.tags=[book.tag]; } showEditor(draft.id); }
+/* only a note started from the roadmap (or from the bar of a text) belongs to that text; the ordinary button always opens an empty one */
+function newDoc(own){ if(own!==true) book=null; draft=DB.newDoc(); if(book){ draft.title=book.title; draft.author=book.author; draft.link=book.id; if(book.tag) draft.tags=[book.tag]; } showEditor(draft.id); }
 document.getElementById('btn-new-doc').addEventListener('click',newDoc);
 
 /* ══════════════════════════════════
@@ -2580,7 +2583,7 @@ function caretEnd(el){ try{const r=document.createRange();r.selectNodeContents(e
    FROM THE ROADMAP
    #text=…&title=…&author=…&tag=…  opens the notes on one text
 ══════════════════════════════════ */
-let book=null;
+let book=null, bookOnly=false;   // bookOnly: the list shows nothing but the notes on this text
 const bookKey=t=>normSearch(t).replace(/\b(a[a-z]{1,2})-/g,'al-').replace(/[^a-z0-9\u0621-\u064a]/g,'');
 function fromRoadmap(h){
   if(!/^#text=/.test(h)) return false; const q=new URLSearchParams(h.slice(1)), id=q.get('text'); if(!id) return false;
@@ -2588,15 +2591,16 @@ function fromRoadmap(h){
   obWrap.classList.add('off'); if(inEditor()){ clearTimeout(saveTimer); saveCurrentDoc(); draft=null; toLibrary(); }
   const tag=q.get('tag')||''; book={id,title:(q.get('title')||'').slice(0,200),author:(q.get('author')||'').slice(0,120),tag:SCIENCES.some(s=>s.id===tag)?tag:''};
   const key=bookKey(book.title), adopt=key?DB.all().filter(d=>!d.link&&bookKey(d.title)===key):[]; if(adopt.length){ adopt.forEach(d=>{ d.link=id; d.updatedAt+=1; }); DB.saveAll(adopt); }   // older notes that carry this title belong here too
-  const mine=DB.all().filter(d=>d.link===id); searchQuery=libQ.value=''; toLibrary(); document.getElementById('lib').scrollTop=0;
+  const mine=DB.all().filter(d=>d.link===id); bookOnly=mine.length>1; searchQuery=libQ.value=''; toLibrary(); document.getElementById('lib').scrollTop=0;
   try{ history.replaceState(history.state,'',location.pathname+location.search); }catch(_){}
-  if(!mine.length) newDoc(); else if(mine.length===1) showEditor(mine[0].id);
+  if(!mine.length) newDoc(true); else if(mine.length===1) showEditor(mine[0].id);
   return true;
 }
 const mapURL=id=>'https://talibalilm.github.io/'+(LANG==='de'?'APP_DE':'APP')+'/#book='+encodeURIComponent(id);
 function toMap(doc){ const a=document.getElementById('to-map'); a.style.display=doc&&doc.link?'':'none'; if(doc&&doc.link) a.href=mapURL(doc.link); }
-function bookBar(){ const b=document.getElementById('book-bar'); b.style.display=book?'':'none'; if(!book) return; b.querySelector('b').textContent=book.title; const a=b.querySelector('a'); a.href=mapURL(book.id); a.textContent=tr('toMap'); }
-document.querySelector('#book-bar button').addEventListener('click',()=>{ book=null; renderLibrary(); });
+function bookBar(){ const b=document.getElementById('book-bar'); b.style.display=book?'':'none'; if(!book) return; b.querySelector('b').textContent=book.title; b.querySelector('small').textContent=tr('bookNew'); const a=b.querySelector('a'); a.href=mapURL(book.id); a.textContent=tr('toMap'); }
+document.querySelector('#book-bar .bk-x').addEventListener('click',()=>{ book=null; renderLibrary(); });
+document.querySelector('#book-bar .bk-new').addEventListener('click',()=>{ if(!_turning) newDoc(true); });
 window.addEventListener('hashchange',()=>{ if(!(history.state&&history.state.base)) fromRoadmap(location.hash); });
 
 /* ══════════════════════════════════
