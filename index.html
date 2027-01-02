@@ -1784,9 +1784,9 @@ document.getElementById('btn-export-pdf').addEventListener('click', exportAllAsP
 const BACKUP=(()=>{
   const ST="talib_keep",FILE="Talib-al-Ilm-Backup.json",DAY=864e5,NOTES="talib-al-ilm-v3",PLAN="talib_planner_v3",GYM="quwwa_v1";
   const KEYS=["talib_progress","talib_reviews","talib_paths","talib_specs","talib_madhab","talib_theme",PLAN,"talib_planner_lang","layl_times","layl_fmt","layl_lang",GYM,"quwwa_lang","fawaaid-lang",NOTES];
-  const W={de:{h:"Alles sichern",p:"Eine Datei für Wegweiser, Fawāʾid, Miqāt und QUWWA.",go:"Jetzt sichern",back:"Sicherung einspielen",shut:"Schließen",later:"Später",save:"Sichern",card:"Sichere alle deine Daten",never:"Noch keine Sicherung vorhanden.",last:"Zuletzt gesichert: <b>#</b>",swap:"Ersetzt die Sicherung vom #.",swapped:"Die Sicherung vom # wurde ersetzt.",auto:"Automatisch gesichert",ok:"Gesichert",not:"PDFs und Aufnahmen sind nicht dabei.",every:"Du wirst alle zwei Wochen erinnert, wenn Neues dazugekommen ist.",
+  const W={de:{h:"Alles sichern",p:"Eine Datei für Wegweiser, Fawāʾid, Miqāt und QUWWA.",go:"Jetzt sichern",back:"Sicherung zurückholen",shut:"Schließen",later:"Später",save:"Sichern",card:"Sichere alle deine Daten",never:"Noch keine Sicherung vorhanden.",last:"Zuletzt gesichert: <b>#</b>",swap:"Ersetzt die Sicherung vom #.",swapped:"Die Sicherung vom # wurde ersetzt.",auto:"Automatisch gesichert",ok:"Gesichert",not:"PDFs und Aufnahmen sind nicht dabei.",every:"Du wirst alle zwei Wochen erinnert, wenn Neues dazugekommen ist.",
       pick:"Wähle einmal, wo die Datei liegen soll. Danach wird sie jedes Mal automatisch ersetzt.",same:"Die Datei wird automatisch ersetzt.",ios:"Wähle „In Dateien sichern“.",ios2:"Wähle „In Dateien sichern“, denselben Ordner und dann „Ersetzen“.",share:"Speichere die Datei an einem Ort, den du wiederfindest.",dl:"Die Datei liegt danach in deinen Downloads.",dl2:"Dein Browser legt eine neue Datei an. Die ältere kannst du danach löschen.",
-      n:[["Text","Texte"],["Notiz","Notizen"],["Aufgabe","Aufgaben"],["Übung","Übungen"]],empty:"Es gibt noch nichts zu sichern.",q:"Sicherung einspielen?",from:"Vom <b>#</b>",keep:"Was auf diesem Gerät schon da ist, bleibt erhalten.",take:"Einspielen",no:"Nicht jetzt",done:"Alles ist wieder da",fine:"Fertig",bad:"Diese Datei ist keine Sicherung dieser Apps.",err:"Die Datei konnte nicht gespeichert werden.",full:"Dein Browser kann gerade nichts mehr speichern. Gib etwas Speicher frei und lade die Seite neu."},
+      n:[["Text","Texte"],["Notiz","Notizen"],["Aufgabe","Aufgaben"],["Übung","Übungen"]],empty:"Es gibt noch nichts zu sichern.",q:"Sicherung zurückholen?",from:"Vom <b>#</b>",keep:"Was auf diesem Gerät schon da ist, bleibt erhalten.",take:"Zurückholen",no:"Nicht jetzt",done:"Alles ist wieder da",fine:"Fertig",bad:"Diese Datei ist keine Sicherung dieser Apps.",err:"Die Datei konnte nicht gespeichert werden.",full:"Dein Browser kann gerade nichts mehr speichern. Gib etwas Speicher frei und lade die Seite neu."},
     en:{h:"Back up everything",p:"One file for the roadmap, Fawāʾid, Miqāt and QUWWA.",go:"Back up now",back:"Restore a backup",shut:"Close",later:"Later",save:"Back up",card:"Back up all your data",never:"No backup yet.",last:"Last backup: <b>#</b>",swap:"Replaces the backup from #.",swapped:"The backup from # has been replaced.",auto:"Backed up automatically",ok:"Backed up",not:"PDFs and recordings are not included.",every:"You get a reminder every two weeks if there is something new.",
       pick:"Choose once where the file should be. After that it is replaced automatically every time.",same:"The file is replaced automatically.",ios:"Choose “Save to Files”.",ios2:"Choose “Save to Files”, the same folder and then “Replace”.",share:"Save the file in a place where you will find it again.",dl:"You will find the file in your downloads.",dl2:"Your browser creates a new file. You can delete the older one afterwards.",
       n:[["text","texts"],["note","notes"],["task","tasks"],["exercise","exercises"]],empty:"There is nothing to back up yet.",q:"Restore this backup?",from:"From <b>#</b>",keep:"Whatever is already on this device stays.",take:"Restore",no:"Not now",done:"Everything is back",fine:"Done",bad:"This file is not a backup of these apps.",err:"The file could not be saved.",full:"Your browser cannot save anything right now. Free up some storage and reload the page."}};
@@ -1986,7 +1986,7 @@ function store(list,gone){                                  // true, or a promis
   return p.then(k=>{ if(!k) warnFull(); return k; });
 }
 /* a small index for the roadmap: how many notes belong to which text */
-function noteIndex(){ const m={}; DB.all().forEach(d=>{ if(d.link) m[d.link]=(m[d.link]||0)+1; }); try{ localStorage.setItem('talib_notes',JSON.stringify(m)); }catch(_){} }
+function noteIndex(){ const m={}; DB.all().forEach(d=>{ if(d.link) m[d.link]=(m[d.link]||0)+1; }); try{ localStorage.setItem('talib_notes',JSON.stringify(m)); const due=[]; let q=0; DB.all().forEach(d=>{ if(d.sr&&+d.sr.nextReview>0) due.push([+d.sr.nextReview,(d.title||'').slice(0,90)]); d.blocks.forEach(b=>{ if(b.type==='question'&&!(b.ans||'').trim()&&QA.plain(b.html).t) q++; }); }); localStorage.setItem('talib_open',JSON.stringify({q,due})); }catch(_){} }   // talib_open: for “Today” in the roadmap
 /* asks the browser not to clear the notes when space runs low (no question appears in these browsers) */
 function keepAlive(){ if(keepAlive.done) return; keepAlive.done=true; try{ if(navigator.storage&&navigator.storage.persist&&!/firefox/i.test(navigator.userAgent)) navigator.storage.persist().catch(()=>{}); }catch(_){} }
 /* at the start both places are compared once */
@@ -3255,7 +3255,7 @@ function toMap(doc){ const a=document.getElementById('to-map'); a.style.display=
 function bookBar(){ const b=document.getElementById('book-bar'); b.style.display=book?'':'none'; if(!book) return; b.querySelector('b').textContent=book.title; b.querySelector('small').textContent=tr('bookNew'); const a=b.querySelector('a'); a.href=mapURL(book.id); a.textContent=tr('toMap'); }
 document.querySelector('#book-bar .bk-x').addEventListener('click',()=>{ book=null; renderLibrary(); });
 document.querySelector('#book-bar .bk-new').addEventListener('click',()=>{ if(!_turning) newDoc(true); });
-window.addEventListener('hashchange',()=>{ if(!(history.state&&history.state.base)) fromRoadmap(location.hash); });
+window.addEventListener('hashchange',()=>{ const h=location.hash; if(h==='#new'||h==='#questions'){ try{ history.replaceState(history.state,'',location.pathname+location.search); }catch(_){} if(QA.isOpen()) QA.shut(); if(h==='#new'){ if(inEditor()){ saveCurrentDoc(); toLibrary(); } newDoc(); } else QA.open('open'); return; } if(!(history.state&&history.state.base)) fromRoadmap(h); });
 
 /* ══════════════════════════════════
    MOBILE MODE
@@ -3295,6 +3295,8 @@ function start(){
   if(partly()&&!start.late&&/^#(text|doc)=/.test(h)){ start.late=true; repair().then(()=>{ start(); if(inLibrary()) renderLibrary(); }); return; }     // the note that is asked for may lie in the large store
   if(fromRoadmap(h)) return;
   if(welcomed&&m&&DB.get(m[1])){ toEditor(m[1]); try{ const p=JSON.parse(sessionStorage.getItem('fawaaid-pos')||'[]'); if(p[0]===m[1]) preview.scrollTop=p[1]; }catch(_){} }   // the page was reloaded while writing
+  if(welcomed&&h==='#questions'){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){} QA.open('open'); }   // from “Today” and from the app icon
+  noteIndex();
   if(welcomed&&h==='#new'){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){} if(!m) newDoc(); }     // from the app icon
   window.backCheck();
 }
